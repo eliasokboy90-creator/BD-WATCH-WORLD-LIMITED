@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BD Watch World Limited | Watches in Bangladesh</title>
+<meta name="description" content="Buy wristwatches online in Bangladesh. Cash on delivery, bKash and Nagad.">
+<meta property="og:title" content="BD Watch World Limited"><meta property="og:description" content="Wristwatches delivered across Bangladesh">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0b1a33;--g:#b8933f;--i:#f7f7f5}*{box-sizing:border-box}body{margin:0;font:16px/1.6 'Hind Siliguri',sans-serif;color:#111;background:var(--i)}
+h1,h2,h3,.logo{font-family:Marcellus,'Hind Siliguri',serif;font-weight:400;line-height:1.2}a{color:inherit;text-decoration:none}img{max-width:100%}
+header{background:#000;color:#fff;padding:12px 4%;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;border-bottom:2px solid var(--g)}
+.logo{font-size:1.3rem;margin-right:auto;color:var(--g)}.logo img{height:40px;display:block}
+main{padding:20px 4%;max-width:1200px;margin:auto;min-height:60vh}footer{background:var(--n);color:#fff;padding:30px 4%}footer a{margin-right:16px}
+.hero{background:var(--n) center/cover;color:#fff;padding:14vh 6%;box-shadow:inset 0 0 0 100vmax #0007}.hero h1{font-size:clamp(2rem,7vw,4rem);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}.card{background:#fff;border:1px solid #ddd;transition:.2s}.card:hover{border-color:var(--g);transform:translateY(-3px)}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;background:#e8e8e5;display:block}.card div{padding:10px}
+.price{color:var(--n);font-weight:600}s{color:#777;margin-left:6px}.off{background:var(--g);color:#000;padding:0 6px;margin-left:6px;font-size:.8rem}
+button,.btn{background:var(--g);border:0;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;display:inline-block;margin:4px 4px 4px 0;color:#000}.dark{background:var(--n);color:#fff}
+input,select,textarea{width:100%;padding:10px;font:inherit;border:1px solid #bbb;background:#fff;margin:4px 0}[type=checkbox]{width:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}.box{background:#fff;border:1px solid #ddd;padding:16px;margin:10px 0;overflow-x:auto}.pre{white-space:pre-line}
+#wa{position:fixed;right:14px;bottom:14px;background:#128c4a;color:#fff;padding:10px 16px;border-radius:30px}
+@media print{header,footer,#wa,.no{display:none!important}}
+</style></head><body>
+<header id="h"></header><main id="m"></main><footer id="f"></footer><a id="wa" target="_blank">WhatsApp</a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY),$=s=>document.querySelector(s),
+e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+tk=n=>'৳'+Number(n).toLocaleString('en-IN'),
+store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+let L=store('lang')||'en',S={},P=[],cart=store('cart')||[],admin=false,last=null,O=[],tab='dash';
+const t=(a,b)=>L==='bn'?b:a,name=p=>L==='bn'&&p.name_bn?p.name_bn:p.name,
+off=p=>Math.round((1-p.price/p.original_price)*100),
+price=p=>`<span class="price">${tk(p.price)}</span>${off(p)?`<s>${tk(p.original_price)}</s><span class="off">-${off(p)}%</span>`:''}`,
+pic=p=>p.images[0]?`<img loading="lazy" src="${e(p.images[0])}" alt="${e(p.name)}">`:'<div class="ph"></div>',
+grid=a=>a.length?`<div class="grid">${a.map(p=>`<a class="card" href="#p/${p.id}">${pic(p)}<div>${e(name(p))}<br>${price(p)}</div></a>`).join('')}</div>`:`<p>${t('No watches here yet.','এখনো কোনো ঘড়ি নেই।')}</p>`,
+input=(n,l,v='',x='required')=>`<label>${l}<input name="${n}" value="${e(v)}" ${x}></label>`,
+area=(n,l,v='')=>`<label>${l}<textarea name="${n}" rows="3">${e(v)}</textarea></label>`,
+sel=(n,a,v)=>`<select name="${n}">${a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`,
+waLink=m=>`https://wa.me/${(S.whatsapp||'').replace(/\D/g,'')}?text=${encodeURIComponent(m||'')}`,
+ok=({data,error})=>{if(error){alert(error.message);throw error}return data};
+const D='Bagerhat Bandarban Barguna Barishal Bhola Bogura Brahmanbaria Chandpur Chapainawabganj Chattogram Chuadanga Cumilla Cox’s_Bazar Dhaka Dinajpur Faridpur Feni Gaibandha Gazipur Gopalganj Habiganj Jamalpur Jashore Jhalokati Jhenaidah Joypurhat Khagrachhari Khulna Kishoreganj Kurigram Kushtia Lakshmipur Lalmonirhat Madaripur Magura Manikganj Meherpur Moulvibazar Munshiganj Mymensingh Naogaon Narail Narayanganj Narsingdi Natore Netrokona Nilphamari Noakhali Pabna Panchagarh Patuakhali Pirojpur Rajbari Rajshahi Rangamati Rangpur Satkhira Shariatpur Sherpur Sirajganj Sunamganj Sylhet Tangail Thakurgaon'.split(' ').map(x=>x.replace('_',' '));
+
+async function load(){
+ S=ok(await db.from('settings').select('data').single()).data;
+ P=ok(await db.from('products').select('*').order('created_at',{ascending:false}));
+}
+function chrome(){
+ $('#h').innerHTML=`<a class="logo" href="#">${S.logo?`<img src="${e(S.logo)}" alt="BD Watch World Limited">`:'BD Watch World Limited'}</a>`+
+ [['#',t('Home','হোম')],['#shop',t('Shop','শপ')],['#shop/new',t('New Arrivals','নতুন')],['#shop/best',t('Best Sellers','বেস্ট সেলার')],['#shop/offers',t('Offers','অফার')],['#contact',t('Contact Us','যোগাযোগ')],['#track',t('Track Order','অর্ডার ট্র্যাক')],['#cart',t('Cart','কার্ট')+` (${cart.reduce((a,c)=>a+c.qty,0)})`]].map(x=>`<a href="${x[0]}">${x[1]}</a>`).join('')+
+ `<button onclick="L=L==='bn'?'en':'bn';store('lang',L);route()">${t('বাংলা','English')}</button>`;
+ $('#f').innerHTML=`<h3>BD Watch World Limited</h3><p>${e(S.phone)} ${e(S.email)}<br>${e(S.shop_address)}</p>${['facebook','instagram','youtube'].filter(k=>S[k]).map(k=>`<a href="${e(S[k])}">${k}</a>`).join('')}<p><a href="#about">About Us</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms & Conditions</a></p>`;
+ $('#wa').href=waLink();$('#wa').hidden=!S.whatsapp;
+}
+const V={
+ ''(){const sec=(h,a)=>a.length?`<h2>${h}</h2>${grid(a.slice(0,8))}`:'';
+  return `<section class="hero" style="${S.banner?`background-image:url('${e(S.banner)}')`:''}"><h1>${e(t(S.hero_title,S.hero_title_bn||S.hero_title))}</h1><p>${e(S.hero_sub)}</p><a class="btn" href="#shop">${t('Shop Now','এখনই কিনুন')}</a></section>`+
+  sec(t('Featured collection','বিশেষ কালেকশন'),P.filter(p=>p.featured))+sec(t('Latest watches','সর্বশেষ ঘড়ি'),P)+sec(t('Best sellers','বেস্ট সেলার'),P.filter(p=>p.best))+sec(t('Special offers','বিশেষ অফার'),P.filter(off))+
+  `<h2>${t('Why choose us','কেন আমরা')}</h2><div class="box pre">${e(S.why||t('Cash on delivery\nDelivery all over Bangladesh\nbKash and Nagad accepted','ক্যাশ অন ডেলিভারি\nসারা বাংলাদেশে ডেলিভারি\nবিকাশ ও নগদ'))}</div>`+
+  (S.reviews?`<h2>${t('Customer reviews','ক্রেতাদের মতামত')}</h2><div class="box pre">${e(S.reviews)}</div>`:'')},
+ shop(f){const base=P.filter(p=>f==='new'?p.is_new:f==='best'?p.best:f==='offers'?off(p):true),cats=[...new Set(P.map(p=>p.category).filter(Boolean))];
+  window.find=()=>{const q=$('#q').value.toLowerCase(),c=$('#c').value;$('#list').innerHTML=grid(base.filter(p=>(p.name+' '+(p.name_bn||'')).toLowerCase().includes(q)&&(!c||p.category===c)))};
+  return `<h1>${t('All watches','সব ঘড়ি')}</h1><input id="q" placeholder="${t('Search','খুঁজুন')}" oninput="find()"><select id="c" onchange="find()"><option value="">${t('All categories','সব ক্যাটাগরি')}</option>${cats.map(c=>`<option>${e(c)}</option>`).join('')}</select><div id="list">${grid(base)}</div>`},
+ p(id){const p=P.find(x=>x.id===id);if(!p)return 'Product not found';document.title=p.name+' | BD Watch World';
+  return `<div class="two"><div><div class="card">${p.images[0]?`<img id="big" src="${e(p.images[0])}" alt="${e(p.name)}">`:'<div class="ph"></div>'}</div>${p.images.map(u=>`<img src="${e(u)}" width="70" onclick="big.src=this.src" alt="">`).join(' ')}</div>
+  <div><h1>${e(name(p))}</h1><p>${price(p)}</p><p>${p.stock?t('In stock: ','স্টকে আছে: ')+p.stock:t('Out of stock','স্টক শেষ')}</p>
+  ${p.stock?`<input id="qty" type="number" min="1" max="${p.stock}" value="1"><button onclick="add('${p.id}')">${t('Add to Cart','কার্টে যোগ করুন')}</button><button class="dark" onclick="add('${p.id}',1)">${t('Buy Now','এখনই কিনুন')}</button>`:''}
+  <p class="pre">${e(p.description)}</p><div class="box pre">${e(p.specs)}</div></div></div>`},
+ cart(){const r=rows();return `<h1>${t('Shopping cart','কার্ট')}</h1>${r.map(c=>`<div class="box">${e(name(c.p))} — ${tk(c.p.price)}<input type="number" min="0" max="${c.p.stock}" value="${c.qty}" onchange="setQty('${c.id}',this.value)"><small>${t('Set 0 to remove','বাদ দিতে ০ দিন')}</small></div>`).join('')}${r.length?`<h3>${t('Subtotal','মোট')}: ${tk(sum())}</h3><p>${t('Delivery charge','ডেলিভারি চার্জ')}: ${loc('inside')} ${tk(S.inside)}, ${loc('outside')} ${tk(S.outside)}</p><a class="btn" href="#checkout">${t('Checkout','চেকআউট')}</a>`:`<p>${t('Your cart is empty.','কার্ট খালি।')} <a class="btn" href="#shop">${t('Shop Now','কেনাকাটা করুন')}</a></p>`}`},
+ checkout(){if(!rows().length)return V.cart();setTimeout(totals);return `<h1>${t('Checkout','চেকআউট')}</h1><form onsubmit="order(event)" class="two"><div>
+  ${input('name',t('Full name','পুরো নাম'))}${input('phone',t('Mobile number','মোবাইল নম্বর'),'','required pattern="(\\+?88)?01[3-9][0-9]{8}" type="tel"')}${input('alt',t('Alternative number (optional)','বিকল্প নম্বর (ঐচ্ছিক)'),'','type="tel"')}
+  ${area('address',t('Complete delivery address','সম্পূর্ণ ঠিকানা'))}<label>${t('Delivery location','ডেলিভারি এলাকা')}<select name="location" required onchange="totals()"><option value="">—</option>${['inside','outside'].map(k=>`<option value="${k}">${loc(k)} (${tk(S[k])})</option>`).join('')}</select></label><label>${t('District','জেলা')}<select name="district" required><option value="">—</option>${D.map(d=>`<option>${d}</option>`).join('')}</select></label>${input('upazila',t('Thana / Upazila','থানা / উপজেলা'))}${area('notes',t('Order notes (optional)','নোট (ঐচ্ছিক)'))}</div>
+  <div><div class="box">${rows().map(c=>`${e(name(c.p))} × ${c.qty}`).join('<br>')}<div id="tot"></div></div>${sel('pay',['COD','bKash','Nagad'],'COD').replace('<select','<select onchange="payInfo(this.value)"')}<div id="pi" class="box pre">${t('Pay in cash when the watch arrives.','ঘড়ি হাতে পেয়ে টাকা দিন।')}</div>${input('trx',t('bKash/Nagad transaction ID (if paid)','ট্রানজেকশন আইডি'),'','')}<button>${t('Place order','অর্ডার করুন')}</button></div></form>`},
+ done(){const o=last||store('last');if(!o)return V.track();return `<h1>${t('Order received. Thank you!','অর্ডার পাওয়া গেছে। ধন্যবাদ!')}</h1>${invoice(o)}<div class="no"><button onclick="print()">${t('Print / Save PDF','প্রিন্ট / PDF')}</button>${S.whatsapp?`<a class="btn dark" target="_blank" href="${e(waLink(`Order ${o.code}\n${o.name}, ${o.phone}\nSubtotal ${tk(o.subtotal)}\nDelivery (${o.location==='inside'?'Inside':'Outside'} Dhaka) ${tk(o.delivery)}\nTotal payable ${tk(o.total)}`))}">${t('Send on WhatsApp','হোয়াটসঅ্যাপে পাঠান')}</a>`:''}</div>`},
+ track(){return `<h1>${t('Track my order','অর্ডার ট্র্যাক')}</h1><form onsubmit="track(event)">${input('c','Order ID')}${input('ph',t('Mobile number used in the order','অর্ডারের মোবাইল নম্বর'))}<button>${t('Track','দেখুন')}</button></form><div id="res"></div>`},
+ contact(){return `<h1>${t('Contact us','যোগাযোগ')}</h1><div class="box">${e(S.phone)}<br>${e(S.email)}<br>${e(S.shop_address)}${S.whatsapp?`<br><a class="btn" href="${e(waLink())}">WhatsApp</a>`:''}</div>`},
+ about(){return page('About Us',S.about||'BD Watch World Limited is an online watch store serving customers across Bangladesh.')},
+ privacy(){return page('Privacy Policy',S.privacy||'We collect your name, phone numbers and address only to process and deliver your order. We share them only with our delivery partner. Contact us to have your data corrected or removed.')},
+ terms(){return page('Terms & Conditions',S.terms||'Orders are confirmed by phone and depend on stock. Delivery charges are shown at checkout. Contact us for return or exchange terms before ordering.')},
+ admin(){return admin?panel():`<h1>Admin login</h1><form onsubmit="login(event)">${input('email','Email','','required type="email"')}${input('password','Password','','required type="password"')}<button>Log in</button></form>`}
+};
+const page=(h,b)=>`<h1>${h}</h1><p class="pre">${e(b)}</p>`;
+const rows=()=>cart.map(c=>({...c,p:P.find(p=>p.id===c.id&&p.active&&p.stock)})).filter(c=>c.p).map(c=>({...c,qty:Math.min(c.qty,c.p.stock)})),
+sum=()=>rows().reduce((a,c)=>a+c.qty*c.p.price,0);
+function add(id,buy){const p=P.find(x=>x.id===id),q=Math.max(1,parseInt($('#qty').value)||1),c=cart.find(x=>x.id===id);if(c)c.qty=Math.min(p.stock,c.qty+q);else cart.push({id,qty:Math.min(p.stock,q)});store('cart',cart);if(buy)location.hash='checkout';else{chrome();alert(t('Added to cart','কার্টে যোগ হয়েছে'))}}
+function setQty(id,v){cart=cart.map(c=>c.id===id?{id,qty:Math.max(0,parseInt(v)||0)}:c).filter(c=>c.qty);store('cart',cart);route()}
+const loc=k=>k==='inside'?t('Inside Dhaka','ঢাকার ভিতরে'):k==='outside'?t('Outside Dhaka','ঢাকার বাইরে'):'';
+function breakdown(items,fee,w){const add=f=>items.reduce((a,i)=>a+f(i)*i.qty,0),reg=add(i=>i.original||i.price),net=add(i=>i.price);
+ return `<p>${t('Product price','পণ্যের দাম')}: ${tk(reg)}<br>${t('Discount','ছাড়')}: -${tk(reg-net)}<br>${t('Delivery charge','ডেলিভারি চার্জ')}${w?` (${loc(w)})`:''}: ${fee==null?t('select location','এলাকা বাছুন'):tk(fee)}<br><b>${t('Total payable','সর্বমোট')}: ${tk(net+(fee||0))}</b></p>`}
+function totals(){const w=$('[name=location]').value;$('#tot').innerHTML=breakdown(rows().map(c=>({price:c.p.price,original:c.p.original_price,qty:c.qty})),w?Number(S[w]):null,w)}
+function payInfo(m){$('#pi').textContent=m==='COD'?t('Pay in cash when the watch arrives.','ঘড়ি হাতে পেয়ে টাকা দিন।'):(S[m.toLowerCase()]||t('We will call you with payment details.','পেমেন্টের তথ্য ফোনে জানানো হবে।'))+'\n'+t('We check payments manually.','পেমেন্ট আমরা নিজে যাচাই করি।')}
+async function order(ev){ev.preventDefault();const b=ev.submitter;b.disabled=true;
+ try{const f=Object.fromEntries(new FormData(ev.target));last=ok(await db.rpc('place_order',{o:{...f,fee:Number(S[f.location]),items:rows().map(c=>({id:c.id,qty:c.qty}))}}));cart=[];store('cart',cart);store('last',last);await load();location.hash='done'}catch{await load();totals()}finally{b.disabled=false}}
+async function track(ev){ev.preventDefault();const f=new FormData(ev.target),o=ok(await db.rpc('track_order',{c:f.get('c'),ph:f.get('ph')}));$('#res').innerHTML=o?`<div class="box"><h3>${e(o.status)}</h3>${o.items.map(i=>`${e(i.name)} × ${i.qty}`).join('<br>')}<p>${tk(o.total)}</p></div>`:t('No order matches that ID and number.','কোনো অর্ডার মেলেনি।')}
+const invoice=o=>`<div class="box"><h3>BD Watch World Limited</h3><p>Order ID: <b>${e(o.code)}</b><br>${new Date(o.created_at).toLocaleString('en-GB')}<br>${e(o.name)}, ${e(o.phone)} ${e(o.alt)}<br>${e(o.address)}, ${e(o.upazila)}, ${e(o.district)}<br>${e(o.notes)}</p>${o.items.map(i=>`${e(i.name)} × ${i.qty} = ${tk(i.price*i.qty)}`).join('<br>')}${breakdown(o.items,o.delivery,o.location)}<p>Payment: ${e(o.pay)} ${e(o.trx)}</p></div>`;
+
+/* Admin. The database rules enforce access; this screen only displays it. */
+async function login(ev){ev.preventDefault();ok(await db.auth.signInWithPassword(Object.fromEntries(new FormData(ev.target))));await check();if(!admin){alert('Not an admin account');await db.auth.signOut()}await load();route()}
+async function check(){admin=!!(await db.rpc('is_admin')).data}
+async function go(x){tab=x;if(x!=='set')O=ok(await db.from('orders').select('*').order('created_at',{ascending:false}));route()}
+function panel(){const nav=`<div class="no">${[['dash','Dashboard'],['prod','Products'],['ord','Orders'],['set','Settings']].map(x=>`<button class="${tab===x[0]?'':'dark'}" onclick="go('${x[0]}')">${x[1]}</button>`).join('')}<button onclick="db.auth.signOut().then(()=>location.reload())">Log out</button></div>`;
+ if(tab==='dash'){const n=s=>O.filter(o=>o.status===s).length;return nav+`<div class="grid">${[['Products',P.length],['Orders',O.length],...['Pending','Confirmed','Delivered','Cancelled'].map(s=>[s,n(s)]),['Total sales (delivered)',tk(O.filter(o=>o.status==='Delivered').reduce((a,o)=>a+o.total,0))]].map(x=>`<div class="box">${x[0]}<h2>${x[1]}</h2></div>`).join('')}</div><p>Press Orders or Dashboard again to refresh.</p>`}
+ if(tab==='prod'){setTimeout(plist);return nav+`<button onclick="edit()">Add product</button><input id="pq" placeholder="Search name or category" oninput="plist()">${sel('st',['All','Active','Inactive','Out of stock'],'All').replace('<select','<select id="ps" onchange="plist()"')}<div id="pl"></div>`}
+ if(tab==='ord'){setTimeout(olist);return nav+`<div class="no"><input id="oq" placeholder="Name, phone or Order ID" oninput="olist()"><input id="od" type="date" onchange="olist()">${sel('s',['All',...ST],'All').replace('<select','<select id="os" onchange="olist()"')}</div><div id="ol"></div>`}
+ return nav+`<form onsubmit="saveSet(event)">${KEYS.map(k=>/_|about|privacy|terms|why|reviews|bkash|nagad/.test(k)?area(k,k.replace(/_/g,' '),S[k]):k==='inside'||k==='outside'?input(k,loc(k)+' delivery charge (৳)',S[k],'required type="number" min="0"'):input(k,k,S[k],'')).join('')}<label>Logo image<input type="file" name="logo" accept="image/*"></label><label>Homepage banner<input type="file" name="banner" accept="image/*"></label><button>Save settings</button></form>`}
+const ST=['Pending','Confirmed','Processing','Shipped','Delivered','Cancelled'],
+KEYS=['hero_title','hero_title_bn','hero_sub','inside','outside','phone','whatsapp','email','shop_address','facebook','instagram','youtube','bkash','nagad','why','reviews','about','privacy','terms'];
+function plist(){const q=$('#pq').value.toLowerCase(),s=$('#ps').value;$('#pl').innerHTML=P.filter(p=>(p.name+p.category).toLowerCase().includes(q)&&(s==='All'||(s==='Active'?p.active:s==='Inactive'?!p.active:!p.stock))).map(p=>`<div class="box">${e(p.name)} | ${price(p)} | stock ${p.stock} | ${p.active?'Active':'Inactive'}<br><button onclick="edit('${p.id}')">Edit</button><button class="dark" onclick="del('${p.id}')">Delete</button></div>`).join('')}
+function edit(id){const p=P.find(x=>x.id===id)||{active:true,is_new:true,images:[],stock:0};
+ $('#m').innerHTML=`<h2>${id?'Edit':'Add'} product</h2><form onsubmit="save(event,'${id||''}')" oninput="const a=+this.original_price.value,b=+this.price.value;disc.textContent=a&&b<=a?Math.round((1-b/a)*100)+'% discount':'Selling price must not exceed original'">
+ ${input('name','Name',p.name)}${input('name_bn','Name in Bengali',p.name_bn,'')}${input('category','Category',p.category,'')}${input('original_price','Original price',p.original_price,'required type="number" min="1"')}${input('price','Selling price',p.price,'required type="number" min="1"')}<p id="disc">${p.price?off(p)+'% discount':''}</p>${input('stock','Stock',p.stock,'required type="number" min="0"')}${area('description','Description',p.description)}${area('specs','Specifications (one per line)',p.specs)}
+ <label>Photos (select several)<input type="file" name="files" multiple accept="image/*"></label>${p.images.map(u=>`<label><img src="${e(u)}" width="70" alt=""><input type="checkbox" name="rm" value="${e(u)}">remove</label> `).join('')}<br>
+ ${[['active','Active'],['featured','Featured'],['best','Best seller'],['is_new','New arrival']].map(x=>`<label><input type="checkbox" name="${x[0]}" ${p[x[0]]?'checked':''}> ${x[1]}</label> `).join('')}<br><button>Save product</button><button type="button" class="dark" onclick="route()">Back</button></form>`}
+async function up(file){const b=await createImageBitmap(file),k=Math.min(1,1400/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+ const type=file.type==='image/png'?'image/png':'image/jpeg',blob=await new Promise(r=>c.toBlob(r,type,.85)),n=crypto.randomUUID()+(type==='image/png'?'.png':'.jpg');ok(await db.storage.from('images').upload(n,blob,{contentType:type}));return db.storage.from('images').getPublicUrl(n).data.publicUrl}
+async function save(ev,id){ev.preventDefault();const b=ev.submitter;b.disabled=true;try{const f=new FormData(ev.target),o={};
+ for(const k of ['name','name_bn','category','description','specs'])o[k]=f.get(k);for(const k of ['original_price','price','stock'])o[k]=+f.get(k);for(const k of ['active','featured','best','is_new'])o[k]=f.has(k);
+ o.images=(P.find(p=>p.id===id)?.images||[]).filter(u=>!f.getAll('rm').includes(u));for(const x of f.getAll('files'))if(x.size)o.images.push(await up(x));
+ ok(await(id?db.from('products').update(o).eq('id',id):db.from('products').insert(o)));await load();route()}finally{b.disabled=false}}
+async function del(id){if(confirm('Delete this product permanently?')){ok(await db.from('products').delete().eq('id',id));await load();route()}}
+function olist(){const q=$('#oq').value.toLowerCase(),d=$('#od').value,s=$('#os').value;$('#ol').innerHTML=O.filter(o=>(o.name+o.phone+o.code).toLowerCase().includes(q)&&(!d||new Date(o.created_at).toLocaleDateString('en-CA')===d)&&(s==='All'||o.status===s)).map(o=>`${invoice(o)}<div class="no">${sel('x',ST,o.status).replace('<select',`<select onchange="setStatus('${o.id}',this.value)"`)}<button onclick="bill('${o.id}')">Print invoice</button></div>`).join('')||'No orders found.'}
+async function setStatus(id,s){ok(await db.from('orders').update({status:s}).eq('id',id));await load();go('ord')}
+function bill(id){$('#ol').innerHTML=invoice(O.find(o=>o.id===id));print();olist()}
+async function saveSet(ev){ev.preventDefault();const f=new FormData(ev.target),d={...S};for(const k of KEYS)d[k]=f.get(k);d.inside=+d.inside||0;d.outside=+d.outside||0;for(const k of ['logo','banner'])if(f.get(k).size)d[k]=await up(f.get(k));ok(await db.from('settings').update({data:d}).eq('id',1));S=d;chrome();alert('Saved')}
+function route(){const [v,a]=location.hash.slice(1).split('/');document.title='BD Watch World Limited';document.documentElement.lang=L;chrome();$('#m').innerHTML=(V[v]||V[''])(a);scrollTo(0,0)}
+(async()=>{try{await check();await load();if(admin)O=ok(await db.from('orders').select('*').order('created_at',{ascending:false}));addEventListener('hashchange',route);route()}catch(x){$('#m').textContent='Could not connect to the store. Check config.js and schema.sql.'}})();
+</script></body></html>
